@@ -1,0 +1,15 @@
+# Keep development files and local credentials out of the static deployment.
+.git/
+.github/
+.gitignore
+.vercel/
+.env*
+**/.env*
+.DS_Store
+.impeccable/
+node_modules/
+docs/
+scripts/
+*.md
+package*.json
+CNAME
