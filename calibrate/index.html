@@ -34,7 +34,7 @@
   <div class="submitbar" id="submitbar" hidden>
     <div class="submitbar-inner wrap">
       <span class="progress"><strong id="jcount">0</strong> <span id="jlabel">lines marked</span></span>
-      <button type="button" id="submit" class="btn">Open a GitHub issue</button>
+      <button type="button" id="submit" class="btn">Review draft on GitHub</button>
     </div>
   </div>
   <script>
@@ -67,9 +67,9 @@
       '<section class="calib-intro">'
       + '<p class="eyebrow">Calibration</p>'
       + '<h1>Review the criteria.</h1>'
-      + '<p class="lead">These are the open criteria each AI facilitator is measured against, one set per stage of each method. If you practice one of these methods, tell us where the criteria match how you actually run it, and where they do not. Your refinements open a pre-filled issue on GitHub, so the standard stays in the commons.</p>'
+      + '<p class="lead">Review proposed criteria and example messages for a method you practice. Tell us what fits your experience, what needs rewording and what is missing. Your suggestions become a draft GitHub issue for maintainers to consider.</p>'
       + '<details class="rubric"><summary>How this works</summary>'
-      + '<p>Pick a method you know, then a stage. For each line, mark whether to keep it, reword it, or cut it, add anything missing, and leave a note. Submitting opens a GitHub issue scoped to that stage so a maintainer can fold your judgment into the spec. Nothing is sent automatically and your progress stays in this browser until you submit.</p></details>'
+      + '<p>Pick a method you know, then a stage. For each line, mark whether to keep it, reword it, or cut it, add anything missing, and leave a note. The review button opens a pre-filled GitHub issue for that stage. Check it and submit it on GitHub when ready. Your choices are saved in this browser. Only include information you want to share in a public issue.</p></details>'
       + '</section>'
       + '<div class="pick-list">'+rows+'</div>';
   }
@@ -181,7 +181,7 @@
     L.push('');
     L.push('File: `methods/'+m.id+'/evals/'+s.id+'.yaml`');
     L.push('');
-    L.push('Reviewed by a practitioner of this method. Marks below; a maintainer can fold accepted edits into the spec.');
+    L.push('Proposed criteria changes. The contributor can describe their experience with this method in the note. Maintainers can review the suggestions below.');
     L.push('');
     s.examples.forEach(function(e, ei){
       L.push('### Example '+(ei+1));
