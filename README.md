@@ -25,13 +25,11 @@ Linked from `/facilitators` ("Calibrate"). Built for HAR-1236.
 
 Design context for keeping it on-brand lives in `PRODUCT.md` and `DESIGN.md`. The visual language coheres with the [wiki](https://wiki.openfac.org): Schibsted Grotesk, Source Sans, warm neutrals, a single sage accent.
 
-## Hosting migration to Vercel
+## Hosting
 
-Artem selected Vercel on 2026-12-01. The prepared deployment is available at [ofl-website.vercel.app](https://ofl-website.vercel.app), project `ofl-website` in the Harmonica team (`prj_GM87OsfAhfw9i6CO5FcgaOYhylPt`). It serves the existing static files with no dependency installation or build step. The Navigator application and private reporting service have separate repositories and deployments under the same team.
+[openfac.org](https://openfac.org) has been served by Vercel since 2026-12-05. The project is `ofl-website` in the Harmonica team (`prj_GM87OsfAhfw9i6CO5FcgaOYhylPt`), also available at [ofl-website.vercel.app](https://ofl-website.vercel.app). It serves the existing static files with no dependency installation or build step. The Navigator application and private reporting service have separate repositories and deployments under the same team.
 
-`openfac.org` still resolves to GitHub Pages until the GoDaddy DNS records are changed. The Vercel project has both `openfac.org` and `www.openfac.org` attached; the latter is configured to redirect to the apex with HTTP 308. Attaching domains on Vercel does not change authoritative DNS.
-
-Vercel's domain checks on 2026-12-01 returned these preferred web records:
+Cloudflare manages authoritative DNS through `emma.ns.cloudflare.com` and `trace.ns.cloudflare.com`. The web records are **DNS-only**, with a 300-second TTL, so HTTP traffic reaches Vercel directly:
 
 | Type | Name | Value |
 | --- | --- | --- |
@@ -39,10 +37,21 @@ Vercel's domain checks on 2026-12-01 returned these preferred web records:
 | A | @ | 216.150.16.1 |
 | CNAME | www | 36f2ed1acfbd9ff9.vercel-dns-016.com |
 
-At GoDaddy, replace the four existing apex A records for GitHub Pages with the two A records above. Remove the four GitHub Pages apex AAAA records (`2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`) so IPv6 visitors do not continue to the old host. Replace the current `www` CNAME to `openfac.org` with the value above. Keep the existing nameservers (`ns51.domaincontrol.com`, `ns52.domaincontrol.com`) and all unrelated records, including MX and TXT.
+The cutover replaced the four GitHub Pages apex A records, removed its four apex AAAA records, and changed the `www` CNAME. All nine unrelated zone records, including email records, were verified unchanged. No nameservers were changed during this cutover. GitHub Pages was disabled after the Vercel checks passed, and the legacy repository `CNAME` file was removed.
 
-After the DNS change, verify both domains with `vercel domains verify <domain> --scope harmonica`, confirm HTTPS and the www redirect, then compare the public routes again before disabling GitHub Pages. Until that is verified, retain `CNAME` and the current Pages deployment as the fallback. The previous apex A records were `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, with a 600-second TTL.
+### Verified on 2026-12-05
 
-The prepared Vercel deployment `dpl_J4zba9Y6i2aFsMwFLVCtSCcKdXS4` passed byte comparisons for all 12 public HTML, CSS, image and text files; trailing-slash query redirects were preserved, and README, package, generator and CNAME files returned 404. The first package omitted nested directories; its ignore rules were corrected once, and the full recheck passed. No page content was changed or regenerated.
+Production deployment `dpl_J4zba9Y6i2aFsMwFLVCtSCcKdXS4` serves all 12 public HTML, CSS, image and text files with the same bytes as the repository. No page content was changed or regenerated for the migration. HTTPS works for both hostnames; HTTP redirects to HTTPS, and `www.openfac.org` redirects to the apex with HTTP 308 while preserving paths and query strings. Both domains pass Vercel's configuration checks.
 
-Vercel-specific configuration lives in `vercel.json` and `.vercelignore`; `.vercel` and local environment files remain ignored. A manual deployment uses `vercel deploy --prod --scope harmonica` from this checkout. Git-linked production deployments use this repository's `main` branch; the project's Git settings show the connection status. DNS cutover remains a separate operation.
+Development files remain excluded by `.vercelignore`. Vercel-specific configuration lives in `vercel.json`; `.vercel` and local environment files remain ignored.
+
+### Releases and Git connection
+
+Manual production releases are available from this checkout:
+
+```sh
+vercel project inspect ofl-website --scope harmonica
+vercel deploy --prod --scope harmonica
+```
+
+Automatic Git deployment is **not connected yet**. Vercel refused the repository connection even though GitHub access from this checkout works. In the project's [Git settings](https://vercel.com/harmonica/ofl-website/settings/git), connect `Open-Facilitation-Library/website` and grant the Vercel GitHub App access to this repository if prompted. Then verify that `main` is the production branch and that a production deployment records the intended commit. Until that connection is verified, pushing this repository does not redeploy the site.
