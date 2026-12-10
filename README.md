@@ -10,6 +10,14 @@ A zero-build static site: HTML and one stylesheet, no framework.
 - `calibrate/` — criteria-review tool, generated; see below
 - `styles.css` — the shared stylesheet
 - `llms.txt` — machine-readable site summary ([llmstxt.org](https://llmstxt.org))
+- `sitemap.xml` — the eight public HTML pages, using their canonical `https://openfac.org/` URLs
+- `robots.txt` — allows crawling and points to the sitemap
+
+## Search identity
+
+Each public HTML page declares its own absolute canonical URL and the Open Facilitation Library site name. The homepage also includes `WebSite` structured data. The Vercel alias serves the same pages with apex-domain canonicals; existing HTTP and `www` redirects are unchanged.
+
+When adding a public page, give it a self-canonical URL with the trailing slash used by `vercel.json`, add it to `sitemap.xml`, and keep any page generator in sync. Keep private services, records and repositories out of the sitemap. These signals help search engines discover and identify the site; they do not establish indexing or guarantee a ranking. Search Console inspection remains a separate owner-side check.
 
 ## Generated page: `calibrate/`
 
