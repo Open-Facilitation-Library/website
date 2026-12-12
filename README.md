@@ -55,11 +55,13 @@ Development files remain excluded by `.vercelignore`. Vercel-specific configurat
 
 ### Releases and Git connection
 
-Manual production releases are available from this checkout:
+The existing Vercel project is connected to [`Open-Facilitation-Library/website`](https://github.com/Open-Facilitation-Library/website), with `main` as its production branch. For a normal release, push the approved changes to `main` and check the resulting Git-triggered deployment in the project's [Git settings](https://vercel.com/harmonica/ofl-website/settings/git) or deployment history. Confirm that it is **Ready**, targets production and records the intended commit before treating the release as live.
+
+Manual production releases remain available from this checkout as a fallback:
 
 ```sh
 vercel project inspect ofl-website --scope harmonica
 vercel deploy --prod --scope harmonica
 ```
 
-Automatic Git deployment is **not connected yet**. Vercel refused the repository connection even though GitHub access from this checkout works. In the project's [Git settings](https://vercel.com/harmonica/ofl-website/settings/git), connect `Open-Facilitation-Library/website` and grant the Vercel GitHub App access to this repository if prompted. Then verify that `main` is the production branch and that a production deployment records the intended commit. Until that connection is verified, pushing this repository does not redeploy the site.
+Repository connection and deployment success are separate checks. If a push does not produce the expected deployment, inspect its Git status and Vercel build logs before retrying or using the manual fallback.
