@@ -99,11 +99,13 @@
   function critLine(m, s, exIdx, kind, i, text){
     var k = exIdx+':'+kind+':'+i;
     var saved = rec(m,s).lines[k] || {};
-    var opt = function(d,label){ return '<button type="button" class="lopt'+(saved.d===d?' on':'')+'" data-k="'+k+'" data-d="'+d+'">'+label+'</button>'; };
+    var inputId = 'reword-'+k.replace(/:/g,'-'), textId = 'criterion-'+k.replace(/:/g,'-');
+    var opt = function(d,label){ return '<button type="button" class="lopt'+(saved.d===d?' on':'')+'" aria-pressed="'+(saved.d===d?'true':'false')+'" data-k="'+k+'" data-d="'+d+'">'+label+'</button>'; };
     return '<div class="crit">'
-      + '<p class="crit-text">'+esc(text)+'</p>'
-      + '<div class="line-opts">'+opt('keep','keep')+opt('reword','reword')+opt('cut','cut')+'</div>'
-      + '<input type="text" class="why reword" data-k="'+k+'" placeholder="suggested rewording" value="'+esc(saved.t||'')+'"'+(saved.d==='reword'?'':' hidden')+' />'
+      + '<p class="crit-text" id="'+textId+'">'+esc(text)+'</p>'
+      + '<div class="line-opts" role="group" aria-labelledby="'+textId+'">'+opt('keep','keep')+opt('reword','reword')+opt('cut','cut')+'</div>'
+      + '<label class="field-label reword-label" for="'+inputId+'"'+(saved.d==='reword'?'':' hidden')+'>Suggested rewording</label>'
+      + '<input type="text" id="'+inputId+'" aria-describedby="'+textId+'" class="why reword" data-k="'+k+'" placeholder="suggested rewording" value="'+esc(saved.t||'')+'"'+(saved.d==='reword'?'':' hidden')+' />'
       + '</div>';
   }
 
@@ -146,10 +148,11 @@
         if(line.d === d){ delete rec(m,s).lines[k]; } else { line.d = d; }
         // refresh this crit's buttons + reword input
         var crit = btn.closest('.crit');
-        crit.querySelectorAll('.lopt').forEach(function(b){ b.classList.toggle('on', (rec(m,s).lines[k]||{}).d === b.getAttribute('data-d')); });
+        crit.querySelectorAll('.lopt').forEach(function(b){ var selected = (rec(m,s).lines[k]||{}).d === b.getAttribute('data-d'); b.classList.toggle('on', selected); b.setAttribute('aria-pressed', String(selected)); });
         var inp = crit.querySelector('.reword');
         var isReword = (rec(m,s).lines[k]||{}).d === 'reword';
         inp.hidden = !isReword;
+        crit.querySelector('.reword-label').hidden = !isReword;
         if(isReword){ inp.focus(); }
         persist(); progress(m,s);
       });

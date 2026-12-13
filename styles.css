@@ -32,6 +32,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -45,6 +46,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-wrap: anywhere;
 }
 
 a { color: var(--sage-ink); text-decoration: none; }
@@ -149,6 +151,7 @@ section { padding-block: 0; }
 /* Harmonica band --------------------------------------------------- */
 .band { background: var(--surface-slate); border-block: 1px solid var(--hairline); }
 .band .inner { padding-block: var(--gap-section); }
+.band + .wrap { padding-top: var(--gap-section); }
 .band h2 { font-size: var(--step-h2); max-width: 20ch; }
 .band .prose { max-width: 64ch; }
 .band .pill {
@@ -182,11 +185,11 @@ footer { border-top: 1px solid var(--hairline); padding-block: 2.4rem 3.4rem; }
 .foot nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
 .foot nav a { color: var(--muted); }
 .foot nav a:hover { color: var(--ink); }
-.foot-support { display: inline-flex; align-items: center; gap: 0.75rem; margin: 0; }
+.foot-support { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0; max-width: 100%; }
 .foot-support-label { font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
-.foot-support a { display: inline-flex; border-radius: 4px; }
+.foot-support a { display: inline-flex; max-width: 100%; border-radius: 4px; }
 .foot-support a:focus-visible { outline: 2px solid var(--slate); outline-offset: 4px; }
-.foot-moz { height: 2.5rem; width: auto; display: block; }
+.foot-moz { height: 2.5rem; width: auto; max-width: 100%; object-fit: contain; object-position: left; display: block; }
 @media (max-width: 34rem) { .foot { align-items: flex-start; } }
 
 /* Entrance motion -------------------------------------------------- */
@@ -261,9 +264,10 @@ footer { border-top: 1px solid var(--hairline); padding-block: 2.4rem 3.4rem; }
 .lopt.on[data-d="cut"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
 .why { font-family: var(--serif); font-size: 0.92rem; padding: 0.5rem 0.75rem; border: 1px solid var(--hairline); border-radius: 7px; background: var(--bg); color: var(--ink); }
-.why:focus { outline: none; border-color: var(--slate); }
+.why:focus { outline: 2px solid var(--slate); outline-offset: 2px; border-color: var(--slate); }
 .why::placeholder { color: var(--muted); }
 .reword { display: block; width: 100%; margin-top: 0.55rem; }
+.field-label { display: block; font-family: var(--grotesk); font-weight: 600; font-size: 0.92rem; margin-top: 0.8rem; }
 
 .add-block, .note-block { margin-top: 1.8rem; max-width: 60ch; }
 .add-block label, .note-block label { display: block; font-family: var(--grotesk); font-weight: 600; font-size: 0.92rem; margin-bottom: 0.5rem; }
@@ -271,7 +275,7 @@ footer { border-top: 1px solid var(--hairline); padding-block: 2.4rem 3.4rem; }
   width: 100%; font-family: var(--serif); font-size: 0.95rem; line-height: 1.5; resize: vertical;
   padding: 0.65rem 0.8rem; border: 1px solid var(--hairline); border-radius: 8px; background: var(--bg); color: var(--ink);
 }
-.add-block textarea:focus, .note-block textarea:focus { outline: none; border-color: var(--slate); }
+.add-block textarea:focus, .note-block textarea:focus { outline: 2px solid var(--slate); outline-offset: 2px; border-color: var(--slate); }
 .note-block { margin-bottom: 7rem; }
 
 .submitbar { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--hairline); }

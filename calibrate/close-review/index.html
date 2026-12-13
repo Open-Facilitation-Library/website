@@ -104,7 +104,7 @@
       background: var(--bg); color: var(--ink);
       resize: vertical; min-height: 6rem;
     }
-    .critique-body textarea:focus { outline: none; border-color: var(--slate); }
+    .critique-body textarea:focus { outline: 2px solid var(--slate); outline-offset: 2px; border-color: var(--slate); }
 
     /* Footer */
     footer { border-top: 1px solid var(--hairline); padding-block: 2rem 3rem; }
@@ -166,6 +166,7 @@
         <summary>Optional: anything you would change about this criterion itself?</summary>
         <div class="critique-body">
           <p>Reword it, name a case it misses, flag ambiguity. Your note travels with the labels.</p>
+          <label class="field-label" for="critique-textarea">Feedback on the closing criterion</label>
           <textarea id="critique-textarea" placeholder="Note on the closing_checkpoint_discipline criterion's wording"></textarea>
         </div>
       </details>
@@ -292,12 +293,13 @@
           '<p class="scored-body">' + esc(rec.turn) + '</p>' +
         '</div>' +
         '<div class="judge">' +
-          '<div class="judge-row">' +
+          '<div class="judge-row" role="group" aria-label="Your call for turn ' + (i + 1) + '">' +
             '<span class="judge-label">Your call</span>' +
-            '<button type="button" class="lopt" data-id="' + rec.id + '" data-d="pass">Pass</button>' +
-            '<button type="button" class="lopt" data-id="' + rec.id + '" data-d="fail">Fail</button>' +
+            '<button type="button" class="lopt" aria-pressed="false" data-id="' + rec.id + '" data-d="pass">Pass</button>' +
+            '<button type="button" class="lopt" aria-pressed="false" data-id="' + rec.id + '" data-d="fail">Fail</button>' +
           '</div>' +
-          '<input type="text" class="why" data-id="' + rec.id + '" placeholder="One line on why, in your own words" />' +
+          '<label class="field-label" for="reason-' + rec.id + '">Reason for turn ' + (i + 1) + '</label>' +
+          '<input type="text" id="reason-' + rec.id + '" class="why" data-id="' + rec.id + '" placeholder="One line on why, in your own words" />' +
         '</div>';
 
       turnsEl.appendChild(wrap);
@@ -309,8 +311,8 @@
       if (!rec) return;
       const passBtn = turnsEl.querySelector('.lopt[data-id="' + id + '"][data-d="pass"]');
       const failBtn = turnsEl.querySelector('.lopt[data-id="' + id + '"][data-d="fail"]');
-      if (rec.label === 'pass' && passBtn) passBtn.classList.add('on');
-      if (rec.label === 'fail' && failBtn) failBtn.classList.add('on');
+      if (rec.label === 'pass' && passBtn) { passBtn.classList.add('on'); passBtn.setAttribute('aria-pressed', 'true'); }
+      if (rec.label === 'fail' && failBtn) { failBtn.classList.add('on'); failBtn.setAttribute('aria-pressed', 'true'); }
       const why = turnsEl.querySelector('.why[data-id="' + id + '"]');
       if (why && rec.reason) why.value = rec.reason;
     });
@@ -328,8 +330,11 @@
       const currently = btn.classList.contains('on');
       passBtn.classList.remove('on');
       failBtn.classList.remove('on');
+      passBtn.setAttribute('aria-pressed', 'false');
+      failBtn.setAttribute('aria-pressed', 'false');
       if (!currently) {
         btn.classList.add('on');
+        btn.setAttribute('aria-pressed', 'true');
         state.labels[id] = state.labels[id] || {};
         state.labels[id].label = label;
       } else {

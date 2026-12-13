@@ -1,0 +1,152 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-13T11:39:00.126Z",
+        "reason": "Agent review for website #3: existing unboxed site or section identity above the headline; preserve the editorial design required by PRODUCT.md and DESIGN.md, not a decorative pill."
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "facilitators/index.html"
+        ],
+        "createdAt": "2026-12-13T11:39:00.209Z",
+        "reason": "Agent review for website #3: existing unboxed site or section identity above the headline; preserve the editorial design required by PRODUCT.md and DESIGN.md, not a decorative pill."
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "runtimes/index.html"
+        ],
+        "createdAt": "2026-12-13T11:39:00.291Z",
+        "reason": "Agent review for website #3: existing unboxed site or section identity above the headline; preserve the editorial design required by PRODUCT.md and DESIGN.md, not a decorative pill."
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "navigator/index.html"
+        ],
+        "createdAt": "2026-12-13T11:39:00.372Z",
+        "reason": "Agent review for website #3: existing unboxed site or section identity above the headline; preserve the editorial design required by PRODUCT.md and DESIGN.md, not a decorative pill."
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "methods/after-action-review/index.html"
+        ],
+        "createdAt": "2026-12-13T11:39:00.455Z",
+        "reason": "Agent review for website #3: existing unboxed site or section identity above the headline; preserve the editorial design required by PRODUCT.md and DESIGN.md, not a decorative pill."
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "calibrate/close-review/index.html"
+        ],
+        "createdAt": "2026-12-13T11:39:00.536Z",
+        "reason": "Agent review for website #3: existing unboxed site or section identity above the headline; preserve the editorial design required by PRODUCT.md and DESIGN.md, not a decorative pill."
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-13T11:39:00.620Z",
+        "reason": "Agent review for website #3: DESIGN.md explicitly specifies section eyebrows in slate as part of this editorial layout; rendered hierarchy is clear and the issue requires retaining the existing look."
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "facilitators/index.html"
+        ],
+        "createdAt": "2026-12-13T11:39:00.714Z",
+        "reason": "Agent review for website #3: DESIGN.md explicitly specifies section eyebrows in slate as part of this editorial layout; rendered hierarchy is clear and the issue requires retaining the existing look."
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "runtimes/index.html"
+        ],
+        "createdAt": "2026-12-13T11:39:00.832Z",
+        "reason": "Agent review for website #3: DESIGN.md explicitly specifies section eyebrows in slate as part of this editorial layout; rendered hierarchy is clear and the issue requires retaining the existing look."
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "navigator/index.html"
+        ],
+        "createdAt": "2026-12-13T11:39:00.927Z",
+        "reason": "Agent review for website #3: DESIGN.md explicitly specifies section eyebrows in slate as part of this editorial layout; rendered hierarchy is clear and the issue requires retaining the existing look."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-13T11:39:01.025Z",
+        "reason": "Agent rendered review for website #3: route rows have 24px block padding, and band content uses a nested inner wrapper with at least 75.3px block padding at 390px; static analysis misses logical and descendant padding."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "facilitators/index.html"
+        ],
+        "createdAt": "2026-12-13T11:39:01.123Z",
+        "reason": "Agent rendered review for website #3: route rows have 24px block padding, and band content uses a nested inner wrapper with at least 75.3px block padding at 390px; static analysis misses logical and descendant padding."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "runtimes/index.html"
+        ],
+        "createdAt": "2026-12-13T11:39:01.221Z",
+        "reason": "Agent rendered review for website #3: route rows have 24px block padding, and band content uses a nested inner wrapper with at least 75.3px block padding at 390px; static analysis misses logical and descendant padding."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "navigator/index.html"
+        ],
+        "createdAt": "2026-12-13T11:39:01.318Z",
+        "reason": "Agent rendered review for website #3: route rows have 24px block padding, and band content uses a nested inner wrapper with at least 75.3px block padding at 390px; static analysis misses logical and descendant padding."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "calibrate/index.html"
+        ],
+        "createdAt": "2026-12-13T11:39:01.417Z",
+        "reason": "Agent rendered and source review for website #3: the submit bar border encloses submitbar-inner with 0.85rem (13.6px) block padding; the outer wrapper needs no duplicate inset."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "calibrate/close-review/index.html"
+        ],
+        "createdAt": "2026-12-13T11:39:01.513Z",
+        "reason": "Agent rendered and source review for website #3: the submit bar border encloses submitbar-inner with 0.85rem (13.6px) block padding; the outer wrapper needs no duplicate inset."
+      }
+    ]
+  }
+}
